@@ -2,10 +2,10 @@
 
 <p align="center">
   <a href="https://forthebadge.com">
-    <img src="https://forthebadge.com/badges/built-with-love.svg" alt="Badge 1" />
+    <img src="https://forthebadge.com/badges/built-with-love.svg" alt="Badge 1" height=32 />
   </a>
   <a href="https://forthebadge.com">
-    <img src="https://forthebadge.com/badges/contains-17-coffee-cups.svg" alt="Badge 2" />
+    <img src="https://forthebadge.com/badges/contains-17-coffee-cups.svg" alt="Badge 2" height=32.5 />
   </a>
 </p>
 
@@ -51,43 +51,46 @@ Com ela dá de:
 
 ## 3. Funcionalidades
 
-| Funcionalidade | Descrição |
-|----------------|-----------|
-| Upload de Charts | Suporta arquivos `.tar.gz` com até 50MB |
-| Editor YAML | Editor com syntax highlighting e tema Tokyo Night |
+| Funcionalidade             | Descrição                                           |
+| -------------------------- | --------------------------------------------------- |
+| Upload de Charts           | Suporta arquivos `.tar.gz` com até 50MB             |
+| Editor YAML                | Editor com syntax highlighting e tema Tokyo Night   |
 | Renderização em tempo real | Atualiza os manifests conforme você edita os values |
-| Visualização em Grafo | Exibe os recursos Kubernetes e suas relações |
-| Download de Arquivos | Permite baixar values e manifests renderizados |
-| Customização de Release | Define nome da release e namespace |
+| Visualização em Grafo      | Exibe os recursos Kubernetes e suas relações        |
+| Download de Arquivos       | Permite baixar values e manifests renderizados      |
+| Customização de Release    | Define nome da release e namespace                  |
 
 ---
 
 ## 4. Tecnologias Utilizadas
 
 ### Frontend
-| Tecnologia | Versão | Propósito |
-|------------|--------|-----------|
-| Svelte | 5.x | Framework reativo |
-| SvelteKit | 3.x | Meta-framework para SSG |
-| TypeScript | 6.x | Tipagem estática |
-| Vite | 8.x | Build tool |
+
+| Tecnologia | Versão | Propósito               |
+| ---------- | ------ | ----------------------- |
+| Svelte     | 5.x    | Framework reativo       |
+| SvelteKit  | 3.x    | Meta-framework para SSG |
+| TypeScript | 6.x    | Tipagem estática        |
+| Vite       | 8.x    | Build tool              |
 
 ### Componentes de UI
-| Tecnologia | Propósito |
-|------------|-----------|
-| CodeMirror 6 | Editor de código YAML |
-| @xyflow/svelte | Visualização de grafos |
-| Dagre | Layout automático de grafos |
-| Shoelace | Componentes de UI |
-| Lucide | Ícones |
+
+| Tecnologia     | Propósito                   |
+| -------------- | --------------------------- |
+| CodeMirror 6   | Editor de código YAML       |
+| @xyflow/svelte | Visualização de grafos      |
+| Dagre          | Layout automático de grafos |
+| Shoelace       | Componentes de UI           |
+| Lucide         | Ícones                      |
 
 ### Core
-| Tecnologia | Propósito |
-|------------|-----------|
+
+| Tecnologia       | Propósito                      |
+| ---------------- | ------------------------------ |
 | WebAssembly (Go) | Renderização de templates Helm |
-| js-yaml | Parsing de YAML |
-| fflate | Descompressão gzip |
-| modern-tar | Extração de arquivos tar |
+| js-yaml          | Parsing de YAML                |
+| fflate           | Descompressão gzip             |
+| modern-tar       | Extração de arquivos tar       |
 
 ---
 
@@ -144,6 +147,7 @@ revert:   Reversão de commit
 O projeto utiliza GitHub Actions com os seguintes workflows:
 
 ### CI (`ci.yml`)
+
 Executado em Pull Requests para `master`:
 
 ```yaml
@@ -155,6 +159,7 @@ Jobs:
 ```
 
 ### Deploy (`deploy.yml`)
+
 Executado em push para `master`:
 
 ```yaml
@@ -164,11 +169,11 @@ Jobs:
 ```
 
 ### Healthcheck (`healthcheck.yml`)
+
 Executado a cada 6 horas:
 
 ```yaml
-Jobs:
-  └── healthcheck  # Verifica se a aplicação está online
+Jobs: └── healthcheck # Verifica se a aplicação está online
 ```
 
 ---
@@ -179,14 +184,15 @@ Jobs:
 
 O projeto utiliza **Vitest** com dois ambientes de teste:
 
-| Ambiente | Propósito | Arquivos |
-|----------|-----------|----------|
+| Ambiente | Propósito                    | Arquivos           |
+| -------- | ---------------------------- | ------------------ |
 | `client` | Testes de componentes Svelte | `*.svelte.test.ts` |
-| `server` | Testes unitários | `*.test.ts` |
+| `server` | Testes unitários             | `*.test.ts`        |
 
 ### Cobertura de Código
 
 Thresholds configurados:
+
 - **Lines:** 80%
 - **Functions:** 90%
 - **Branches:** 75%
@@ -206,13 +212,13 @@ pnpm test:coverage     # Gera relatório de cobertura
 
 ### Ferramentas
 
-| Ferramenta | Propósito |
-|------------|-----------|
-| ESLint | Linting de JavaScript/TypeScript |
-| Prettier | Formatação de código |
-| svelte-check | Verificação de tipos Svelte |
-| commitlint | Validação de mensagens de commit |
-| Husky | Git hooks |
+| Ferramenta   | Propósito                        |
+| ------------ | -------------------------------- |
+| ESLint       | Linting de JavaScript/TypeScript |
+| Prettier     | Formatação de código             |
+| svelte-check | Verificação de tipos Svelte      |
+| commitlint   | Validação de mensagens de commit |
+| Husky        | Git hooks                        |
 
 ### Scripts disponíveis
 
@@ -228,11 +234,11 @@ pnpm check             # Verificação de tipos
 
 ### Verificações no CI
 
-| Ferramenta | Propósito |
-|------------|-----------|
+| Ferramenta   | Propósito                                 |
+| ------------ | ----------------------------------------- |
 | `pnpm audit` | Verifica vulnerabilidades em dependências |
-| Semgrep | Análise estática de código (SAST) |
-| Gitleaks | Detecção de secrets no código |
+| Semgrep      | Análise estática de código (SAST)         |
+| Gitleaks     | Detecção de secrets no código             |
 
 ### Validações na Aplicação
 
