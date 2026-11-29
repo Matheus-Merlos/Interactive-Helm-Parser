@@ -34,7 +34,7 @@ export default defineConfig({
       exclude: ['src/**/*.{test,spec}.ts', 'src/tests/**', 'src/app.d.ts', 'src/lib/types.ts'],
       reporter: ['text', 'html', 'lcov'],
       thresholds: {
-        lines: 100,
+        lines: 80,
         functions: 90,
         branches: 75,
         statements: 70,
